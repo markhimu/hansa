@@ -41,6 +41,11 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    prerender: { crawlLinks: true, routes: ['/'] },
+    // Always a plain static site, even when a host's CI (e.g. Cloudflare) would
+    // otherwise make Nitro pick a server preset.
+    preset: 'static',
+    // /rooms -> rooms.html rather than rooms/index.html, so static hosts serve
+    // the clean URL directly instead of redirecting to /rooms/.
+    prerender: { crawlLinks: true, routes: ['/'], autoSubfolderIndex: false },
   },
 })

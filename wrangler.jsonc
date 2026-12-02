@@ -1,0 +1,14 @@
+// Cloudflare Workers (static assets) deploy for the Nuxt front end.
+// `npx wrangler deploy` runs the build below, then uploads the generated site.
+{
+  "name": "hansa",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "npm install --no-audit --no-fund && npm run generate",
+    "cwd": "frontend"
+  },
+  "assets": {
+    "directory": "./frontend/.output/public",
+    "not_found_handling": "404-page"
+  }
+}
