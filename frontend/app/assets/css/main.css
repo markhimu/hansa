@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Marcellus", "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #0e1a2f;
+  --color-navy: #15274a;
+  --color-brand: #2e4f9e;
+  --color-sky: #3c7ec0;
+  --color-leaf: #8dc63f;
+  --color-ivory: #f7f4ee;
+  --color-sand: #efe9df;
+  --color-stone: #ddd4c5;
+  --color-brass: #a98552;
+  --color-brass-light: #c9a877;
+  --color-body: #4a4f5a;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-site: 1320px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory font-sans text-[16px] leading-relaxed font-normal text-body;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-normal text-ink;
+    letter-spacing: 0.005em;
+    line-height: 1.12;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.28em] text-brass;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current opacity-70;
+  }
+  .eyebrow.no-rule::before {
+    display: none;
+  }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.18em] transition-colors duration-500;
+  }
+  .btn > * {
+    @apply relative z-10;
+  }
+  .btn::after {
+    content: "";
+    @apply absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-out-soft;
+  }
+  .btn:hover::after {
+    @apply scale-y-100;
+  }
+  .btn-brass {
+    @apply bg-brass text-white;
+  }
+  .btn-brass::after {
+    @apply bg-ink;
+  }
+  .btn-dark {
+    @apply bg-ink text-white;
+  }
+  .btn-dark::after {
+    @apply bg-brass;
+  }
+  .btn-line {
+    @apply border border-current text-ink;
+  }
+  .btn-line::after {
+    @apply bg-ink;
+  }
+  .btn-line:hover {
+    @apply border-ink text-white;
+  }
+  .btn-line-light {
+    @apply border border-white/60 text-white;
+  }
+  .btn-line-light::after {
+    @apply bg-white;
+  }
+  .btn-line-light:hover {
+    @apply text-ink;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.18em] text-ink;
+  }
+  .link-arrow .line {
+    @apply block h-px w-8 bg-current transition-all duration-500 ease-out-soft;
+  }
+  .link-arrow:hover .line {
+    @apply w-14;
+  }
+  .field {
+    @apply w-full border-0 border-b border-stone bg-transparent px-0 py-3 text-ink placeholder:text-body/50 focus:border-brass focus:ring-0 focus:outline-none;
+  }
+  .field-label {
+    @apply block text-[11px] font-medium uppercase tracking-[0.22em] text-body/70;
+  }
+  .prose-hotel p + p {
+    @apply mt-5;
+  }
+}
+
+/* Scroll-reveal start states. Only applied when JS is on (see nuxt.config). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.js [data-reveal="fade"] {
+  transform: none;
+}
+.js [data-split] {
+  visibility: hidden;
+}
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.js [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+}
+
+/* Page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.45s var(--ease-out-soft), transform 0.45s var(--ease-out-soft);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Hide scrollbars on swipe rails while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .js [data-split] {
+    visibility: visible;
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "pool-day": {
+    "w": 1448,
+    "h": 1086
+  },
+  "pool-night": {
+    "w": 1024,
+    "h": 768
+  },
+  "pool-loungers": {
+    "w": 1024,
+    "h": 683
+  },
+  "pool-lap": {
+    "w": 1024,
+    "h": 683
+  },
+  "building": {
+    "w": 1800,
+    "h": 1800
+  },
+  "building-sky": {
+    "w": 1080,
+    "h": 1018
+  },
+  "security": {
+    "w": 1048,
+    "h": 831
+  },
+  "award-sata": {
+    "w": 1600,
+    "h": 1066
+  },
+  "offer-breakfast": {
+    "w": 1254,
+    "h": 1254
+  },
+  "goldberg": {
+    "w": 1732,
+    "h": 1154
+  },
+  "h-cafe": {
+    "w": 1432,
+    "h": 1098
+  },
+  "boardroom": {
+    "w": 1800,
+    "h": 823
+  },
+  "banquet-gold": {
+    "w": 1600,
+    "h": 710
+  },
+  "banquet-white": {
+    "w": 1672,
+    "h": 941
+  },
+  "spa-suite": {
+    "w": 1732,
+    "h": 1154
+  },
+  "gym-functional": {
+    "w": 1448,
+    "h": 1086
+  },
+  "gym-cardio": {
+    "w": 1448,
+    "h": 1086
+  },
+  "gym-floor": {
+    "w": 1448,
+    "h": 1086
+  },
+  "gym-treadmills": {
+    "w": 1448,
+    "h": 1086
+  },
+  "gym-dumbbells": {
+    "w": 1448,
+    "h": 1086
+  },
+  "room-studio-deluxe": {
+    "w": 1800,
+    "h": 1200
+  },
+  "room-executive-deluxe": {
+    "w": 1732,
+    "h": 1154
+  },
+  "room-premium-deluxe": {
+    "w": 1024,
+    "h": 683
+  },
+  "room-premium-twin": {
+    "w": 1500,
+    "h": 1000
+  },
+  "room-business-class": {
+    "w": 1024,
+    "h": 683
+  },
+  "room-royal-suite": {
+    "w": 1280,
+    "h": 901
+  },
+  "room-royal-living": {
+    "w": 1280,
+    "h": 901
+  },
+  "room-royal-kitchen": {
+    "w": 1646,
+    "h": 1097
+  },
+  "room-desk": {
+    "w": 1152,
+    "h": 864
+  },
+  "room-sofa": {
+    "w": 1152,
+    "h": 864
+  },
+  "room-minibar": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bath-vanity": {
+    "w": 1732,
+    "h": 1154
+  },
+  "bath-amenities": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bath-toiletries": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bath-shower": {
+    "w": 1536,
+    "h": 1024
+  },
+  "bar-lounge": {
+    "w": 1448,
+    "h": 1086
+  },
+  "bar-lounge-wide": {
+    "w": 1448,
+    "h": 1086
+  },
+  "bar-panorama": {
+    "w": 1800,
+    "h": 388
+  },
+  "bar-cocktail-red": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bar-espresso-martini": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bar-whisky-sour": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bar-bartender": {
+    "w": 1448,
+    "h": 1086
+  },
+  "bar-counter": {
+    "w": 1448,
+    "h": 1086
+  },
+  "bar-jars": {
+    "w": 1448,
+    "h": 1086
+  },
+  "bar-berry": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bar-colada": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bar-gin-tonic": {
+    "w": 1086,
+    "h": 1448
+  },
+  "bar-lineup": {
+    "w": 1448,
+    "h": 1086
+  },
+  "bar-negroni": {
+    "w": 1086,
+    "h": 1448
+  }
+}

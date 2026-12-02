@@ -1,0 +1,16 @@
+# Raw client material (original photos, menu PDFs, documents) stays local.
+# The optimised photos the site uses are committed in frontend/public/images.
+/HANSA Content for Website/
+
+# Build output and dependencies
+node_modules/
+.nuxt/
+.output/
+dist/
+.data/
+
+# Local files
+.env
+*.log
+Thumbs.db
+.DS_Store
