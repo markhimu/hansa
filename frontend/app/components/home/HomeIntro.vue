@@ -2,21 +2,12 @@
 import { gsap } from 'gsap'
 import { stats } from '~/data/site'
 
-const statement =
-  'HANSA is Bangladesh’s first premium residence — a hotel in Uttara run to the same standards as its sister hotels, The Westin and Sheraton Dhaka. Quiet rooms, honest service and a rooftop that feels a world away from the traffic below.'
-const words = statement.split(' ')
-
 const root = ref<HTMLElement>()
 let ctx: gsap.Context | undefined
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   ctx = gsap.context(() => {
-    // Words darken one by one as the paragraph passes through the viewport.
-    gsap.fromTo('[data-word]', { opacity: 0.16 }, {
-      opacity: 1, ease: 'none', stagger: 0.1,
-      scrollTrigger: { trigger: '[data-statement]', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
-    })
     // Count the numbers up once.
     gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
       const end = Number(el.dataset.count)
@@ -35,14 +26,11 @@ onBeforeUnmount(() => ctx?.revert())
 <template>
   <section ref="root" class="relative overflow-hidden py-28 lg:py-40">
     <div class="wrap">
-      <p v-reveal class="eyebrow mb-10">Welcome to HANSA</p>
-      <p data-statement class="max-w-5xl font-display text-[28px] leading-[1.35] text-ink sm:text-[36px] lg:text-[44px]">
-        <template v-for="(w, i) in words" :key="i"><span data-word>{{ w }}</span>{{ ' ' }}</template>
-      </p>
+      <p v-reveal class="eyebrow mb-10 lg:mb-14">Welcome to HANSA</p>
 
-      <div class="mt-24 grid items-end gap-14 lg:mt-32 lg:grid-cols-12 lg:gap-8">
+      <div class="grid items-start gap-14 lg:grid-cols-12 lg:gap-8">
         <div class="relative lg:col-span-7">
-          <div v-reveal="'clip'" data-reveal="clip" class="relative aspect-[4/3] overflow-hidden">
+          <div v-reveal="'clip'" data-reveal="clip" class="relative aspect-[4/3] overflow-hidden lg:aspect-[4/5]">
             <Pic v-parallax="14" name="building-sky" alt="The HANSA tower in Uttara" sizes="(min-width: 1024px) 55vw, 100vw" />
           </div>
           <div v-reveal="{ delay: 0.2 }" class="absolute -bottom-12 right-4 hidden w-[42%] overflow-hidden border-[10px] border-ivory sm:block lg:-right-16">
@@ -53,7 +41,14 @@ onBeforeUnmount(() => ctx?.revert())
         </div>
 
         <div class="lg:col-span-4 lg:col-start-9">
-          <p v-reveal class="text-[17px] leading-[1.8]">
+          <p v-reveal class="font-display text-[24px] leading-[1.4] text-ink lg:text-[26px]">
+            HANSA is Bangladesh’s first premium residence — a hotel in Uttara run to the same standards as its
+            sister hotels, The Westin and Sheraton Dhaka.
+          </p>
+          <p v-reveal class="mt-6 text-[17px] leading-[1.8]">
+            Quiet rooms, honest service and a rooftop that feels a world away from the traffic below.
+          </p>
+          <p v-reveal class="mt-4 text-[17px] leading-[1.8]">
             Owned by Unique Hotel & Resorts PLC, with more than twenty years in hospitality, HANSA brings
             international service to Dhaka’s fastest-growing business district. Whether you are here for the
             garment trade, a conference at ICCB or a long weekend, everything is close — and everything is taken care of.
